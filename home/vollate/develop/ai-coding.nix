@@ -11,6 +11,7 @@
     codex
     pi-coding-agent
     openspec
+    antigravity-cli
   ];
 
   # Keep Pi settings writable for /settings and package management.
