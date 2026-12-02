@@ -24,7 +24,7 @@
       ]
     );
     default = null;
-    description = "Graphics vendor for selecting appropriate nvtop package";
+    description = "Primary graphics vendor for this host";
   };
 
   config = {

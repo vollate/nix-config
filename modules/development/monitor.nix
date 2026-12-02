@@ -12,18 +12,6 @@ let
       builtins.elem "nvidia" config.services.xserver.videoDrivers
       || config.nixosVollate.graphicsVendor == "nvidia";
   };
-  nvtopPackage =
-    # Hybrid systems need both the primary GPU and NVIDIA monitoring backends.
-    if builtins.elem "nvidia" config.services.xserver.videoDrivers then
-      pkgs.nvtopPackages.full
-    else if config.nixosVollate.graphicsVendor or null == "amd" then
-      pkgs.nvtopPackages.amd
-    else if config.nixosVollate.graphicsVendor or null == "nvidia" then
-      pkgs.nvtopPackages.nvidia
-    else if config.nixosVollate.graphicsVendor or null == "intel" then
-      pkgs.nvtopPackages.intel
-    else
-      pkgs.nvtopPackages.full;
 in
 {
   security.wrappers.btop = {
@@ -34,7 +22,7 @@ in
   };
   environment.systemPackages = with pkgs; [
     btopPackage
-    nvtopPackage
+    nvtop
     iotop
     nethogs
     smartmontools
