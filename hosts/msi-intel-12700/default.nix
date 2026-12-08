@@ -6,6 +6,7 @@
     ./hardware-configuration.nix
     ./hardware.nix
     ./monitoring.nix
+    ./kubernetes.nix
     ./networking.nix
     ../../private/msi-intel-12700
   ];
