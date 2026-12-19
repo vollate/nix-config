@@ -16,10 +16,7 @@ in
   # Load the TUN kernel module, required for sing-box to create TUN interfaces.
   boot.kernelModules = [ "tun" ];
 
-  # Add sing-box related packages.
-  # This includes the core service and the GUI application.
   environment.systemPackages = [
-    pkgs.sing-box
     pkgsUnstable.gui-for-singbox
   ];
 
