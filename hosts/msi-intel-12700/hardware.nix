@@ -85,7 +85,7 @@
   # Cache attachment is stored in bcache metadata; this rule never formats disks.
   # Writeback requires a healthy cache: losing it can lose unflushed HDD0 data.
   services.udev.extraRules = ''
-    ACTION=="add|change", SUBSYSTEM=="block", KERNEL=="bcache[0-9]*", ENV{ID_FS_UUID}=="fe687bf7-13bb-4e2c-bd26-f944efba5291", ATTR{bcache/cache_mode}="writeback"
+    ACTION=="add|change", SUBSYSTEM=="block", KERNEL=="bcache[0-9]*", ENV{ID_FS_UUID}=="fe687bf7-13bb-4e2c-bd26-f944efba5291", ATTR{bcache/cache_mode}="writeback", ATTR{bcache/writeback_percent}="40"
 
     # Stable iGPU node for KWIN_DRM_DEVICES; cardN numbering changes between boots.
     SUBSYSTEM=="drm", KERNEL=="card[0-9]*", DEVPATH=="/devices/pci0000:00/0000:00:02.0/drm/card*", SYMLINK+="dri/intel-igpu"

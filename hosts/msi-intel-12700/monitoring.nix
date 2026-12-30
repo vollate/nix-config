@@ -1,6 +1,8 @@
 { ... }:
 
 {
+  imports = [ ./bcache-monitoring.nix ];
+
   nixosVollate.monitoring.jobNames = {
     node = "msi";
     smartctl = "msi-smartctl";

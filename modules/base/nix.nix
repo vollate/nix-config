@@ -47,8 +47,8 @@ in
       # Parallel downloads and builds
       max-jobs = "auto"; # Auto-detect CPU cores for parallel builds
       cores = 0; # Use all available cores per build job
-      max-substitution-jobs = 16; # Parallel download of pre-built packages
-      http-connections = 128; # HTTP connections per download (speeds up fetching)
+      max-substitution-jobs = 16;
+      http-connections = 32;
       connect-timeout = 10;
     }
     // lib.optionalAttrs hasProxy {

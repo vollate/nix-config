@@ -31,7 +31,7 @@
     clang-tools
 
     # Java
-    jdk21
+    jdk25
     maven
     gradle
 
